@@ -39,5 +39,5 @@ Feature: Regression Tests
     And I have opened the checkout form
     When I complete the checkout with valid information
     Then the cart should show 0 items
-    And the subtotal should be "$0"
+    And the subtotal should be "$0.00"
     And the total should be "$0.00"

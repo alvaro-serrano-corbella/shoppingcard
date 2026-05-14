@@ -22,8 +22,23 @@ const productIds = {
   'Chocolate Macarons': '7',
   'Strawberry Pretzel': '8',
   'Butter Pecan Ice Cream': '9',
-  'Rocky Road Ice Cream': '10'
+  'Rocky Road Ice Cream': '10',
+  'Vanilla Macarons': '11',
+  'Lemon Cupcakes': '12',
+  'Tiramisu Slice': '13',
+  'Chocolate Brownie': '14',
+  'Red Velvet Cake Slice': '15',
+  'Caramel Cheesecake': '16'
 };
+
+// All available products with their IDs
+const allProducts = Object.keys(productIds);
+
+// Helper function to get random products
+function getRandomProducts(count) {
+  const shuffled = [...allProducts].sort(() => Math.random() - 0.5);
+  return shuffled.slice(0, count);
+}
 
 // Cart interaction steps
 When('I click the {string} button for {string}', async function (buttonText, productName) {
@@ -32,6 +47,22 @@ When('I click the {string} button for {string}', async function (buttonText, pro
     const addBtn = await this.findElement(By.id(productId));
     await this.click(addBtn);
   }
+});
+
+When('I add {int} random desserts to the cart', async function (count) {
+  const randomProducts = getRandomProducts(count);
+
+  // Store the selected products in the world context for verification
+  this.selectedProducts = randomProducts;
+
+  for (const productName of randomProducts) {
+    const productId = productIds[productName];
+    const addBtn = await this.findElement(By.id(productId));
+    await this.click(addBtn);
+    await this.sleep(150);
+  }
+
+  console.log(`Added ${count} random desserts: ${randomProducts.join(', ')}`);
 });
 
 When('I add the following items to cart:', async function (dataTable) {
@@ -94,24 +125,68 @@ When('I confirm the clear cart dialog', async function () {
 // Assertions
 Then('the cart should show {int} item(s)', async function (count) {
   await this.sleep(300); // Wait for cart update
+
+  // Make sure cart is visible
+  const cartContainer = await this.findElement(By.id('cart-container'));
+  const isVisible = await cartContainer.isDisplayed();
+
+  if (!isVisible) {
+    // Open cart if it's not visible
+    await this.click(await this.findElement(By.id('cart-btn')));
+    await this.sleep(300);
+  }
+
   const totalItems = await this.findElement(By.id('total-items'));
   const text = await this.getText(totalItems);
-  assert.strictEqual(text, count.toString());
+  assert.strictEqual(text.trim(), count.toString());
 });
 
 Then('the subtotal should be {string}', async function (amount) {
+  await this.sleep(300);
+
+  // Make sure cart is visible
+  const cartContainer = await this.findElement(By.id('cart-container'));
+  const isVisible = await cartContainer.isDisplayed();
+
+  if (!isVisible) {
+    await this.click(await this.findElement(By.id('cart-btn')));
+    await this.sleep(300);
+  }
+
   const subtotal = await this.findElement(By.id('subtotal'));
   const text = await this.getText(subtotal);
   assert.strictEqual(text, amount);
 });
 
 Then('the tax should be {string}', async function (amount) {
+  await this.sleep(300);
+
+  // Make sure cart is visible
+  const cartContainer = await this.findElement(By.id('cart-container'));
+  const isVisible = await cartContainer.isDisplayed();
+
+  if (!isVisible) {
+    await this.click(await this.findElement(By.id('cart-btn')));
+    await this.sleep(300);
+  }
+
   const tax = await this.findElement(By.id('taxes'));
   const text = await this.getText(tax);
   assert.strictEqual(text, amount);
 });
 
 Then('the total should be {string}', async function (amount) {
+  await this.sleep(300);
+
+  // Make sure cart is visible
+  const cartContainer = await this.findElement(By.id('cart-container'));
+  const isVisible = await cartContainer.isDisplayed();
+
+  if (!isVisible) {
+    await this.click(await this.findElement(By.id('cart-btn')));
+    await this.sleep(300);
+  }
+
   const total = await this.findElement(By.id('total'));
   const text = await this.getText(total);
   assert.strictEqual(text, amount);

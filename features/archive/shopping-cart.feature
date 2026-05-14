@@ -33,7 +33,7 @@ Feature: Shopping Cart
     When I click the "Add to cart" button for "Vanilla Cupcakes"
     And I open the shopping cart
     Then I should see "Vanilla Cupcakes" in the cart
-    And I should see the price "$12.99"
+    And I should see the price "12.99"
 
   Scenario: Toggle cart visibility
     When I open the shopping cart

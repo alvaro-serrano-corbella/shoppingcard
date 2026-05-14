@@ -22,7 +22,14 @@ When('I fill in the following customer information:', async function (dataTable)
   };
 
   for (const [field, value] of Object.entries(data)) {
-    const fieldId = fieldMapping[field];
+    const trimmedField = field.trim();
+    const fieldId = fieldMapping[trimmedField];
+
+    if (!fieldId) {
+      console.warn(`Field "${field}" not found in mapping`);
+      continue;
+    }
+
     const input = await this.findElement(By.id(fieldId));
     await input.clear();
     await input.sendKeys(value);

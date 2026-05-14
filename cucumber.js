@@ -1,6 +1,6 @@
 export default {
   default: {
-    require: ['features/**/*.js'],
+    import: ['features/**/*.js'],
     format: [
       'progress',
       'html:reports/cucumber-report.html',
