@@ -1,0 +1,29 @@
+{
+  "name": "desserts-shopping-cart",
+  "version": "1.0.0",
+  "description": "Shopping cart application with automated tests",
+  "main": "script.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "test:unit": "node --test test/unit/**/*.test.js",
+    "test:e2e": "node --test test/e2e/**/*.test.js",
+    "test:bdd": "cucumber-js",
+    "test:bdd:tags": "cucumber-js --tags",
+    "test:mocha": "node --loader mocha/loader.js test/**/*.test.js",
+    "serve": "http-server -p 8080 -c-1"
+  },
+  "keywords": [
+    "shopping-cart",
+    "e-commerce"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^10.9.0",
+    "chai": "^5.3.3",
+    "http-server": "^14.1.1",
+    "mocha": "^10.8.2",
+    "selenium-webdriver": "^4.44.0"
+  }
+}

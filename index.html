@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>freeCodeCamp Shopping Cart</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="title">Desserts Page</h1>
+    </header>
+    <main>
+      <button id="cart-btn" type="button" class="btn">
+        <span id="show-hide-cart">Show</span> Cart
+      </button>
+      <div id="cart-container">
+        <button class="btn" id="clear-cart-btn">Clear Cart</button>
+        <div id="products-container"></div>
+        <p>Total number of items: <span id="total-items">0</span></p>
+        <p>Subtotal: <span id="subtotal">$0.00</span></p>
+        <p>Taxes: <span id="taxes">$0.00</span></p>
+        <p>Total: <span id="total">$0.00</span></p>
+        <button class="btn" id="checkout-btn">Checkout</button>
+      </div>
+      <div id="client-form-container">
+        <h2>Client Information</h2>
+        <form id="client-form">
+          <label for="client-name">Full Name:</label>
+          <input type="text" id="client-name" name="name" required />
+
+          <label for="client-email">Email:</label>
+          <input type="email" id="client-email" name="email" required />
+
+          <label for="client-phone">Phone:</label>
+          <input type="tel" id="client-phone" name="phone" required />
+
+          <label for="client-address">Address:</label>
+          <input type="text" id="client-address" name="address" required />
+
+          <label for="client-city">City:</label>
+          <input type="text" id="client-city" name="city" required />
+
+          <label for="client-zip">ZIP Code:</label>
+          <input type="text" id="client-zip" name="zip" required />
+
+          <button type="submit" class="btn" id="submit-order-btn">Submit Order</button>
+          <button type="button" class="btn" id="cancel-form-btn">Cancel</button>
+        </form>
+      </div>
+      <div id="dessert-card-container"></div>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
